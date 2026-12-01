@@ -9,13 +9,13 @@ on:
 
 jobs:
   run:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     steps:
-      - uses: actions/checkout@v3
+      - uses: useblacksmith/checkout@v1
         with:
           fetch-depth: 0
 
-      - uses: actions/checkout@v3
+      - uses: useblacksmith/checkout@v1
         with:
           repository: copilotkit/copilotcloud
           ref: main

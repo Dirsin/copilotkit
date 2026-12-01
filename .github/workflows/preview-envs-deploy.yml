@@ -12,7 +12,7 @@ concurrency:
 jobs:
   build_images:
     if: ${{ !contains(github.event.pull_request.labels.*.name, 'automated-version-pr') }}
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     name: Build Images
     strategy:
       matrix:
@@ -72,7 +72,7 @@ jobs:
           - { project: "next-openai", type: "next-openai" }
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: useblacksmith/checkout@v1
 
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
@@ -200,14 +200,14 @@ jobs:
           DOCKER_BUILDKIT: 1
 
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     name: Deploy Preview Environments
     needs: build_images
     outputs:
       e2e-urls: ${{ steps.export-e2e-urls.outputs.e2e-urls }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: useblacksmith/checkout@v1
 
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v2

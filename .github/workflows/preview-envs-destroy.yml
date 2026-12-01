@@ -16,7 +16,7 @@ concurrency:
 jobs:
   preview_envs_destroy:
     if: github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'preview') || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     name: Destroy Preview Environments
     permissions:
       deployments: write
@@ -25,7 +25,7 @@ jobs:
       actions: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: useblacksmith/checkout@v1
 
       - name: Install AWS CDK
         run: npm install -g aws-cdk

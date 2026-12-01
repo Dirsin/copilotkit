@@ -21,7 +21,7 @@ on:
 jobs:
   test:
     name: 'Test'
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     defaults:
       run:
         working-directory: 'CopilotKit'
@@ -30,7 +30,7 @@ jobs:
         node-version: [20.x, 18.x]
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: useblacksmith/checkout@v1
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
