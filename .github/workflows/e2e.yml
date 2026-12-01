@@ -19,7 +19,7 @@ on:
 jobs:
   e2e_tests:
     name: E2E Tests
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 30
     permissions:
       checks: write
@@ -28,7 +28,7 @@ jobs:
       statuses: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: useblacksmith/checkout@v1
         with:
           ref: ${{ inputs.ref }}
 
